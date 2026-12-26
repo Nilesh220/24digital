@@ -1,68 +1,94 @@
-# 24digital — website
+# 24digital — website (v3)
 
-Next.js (App Router) + TypeScript. Built from the approved 24digital design handoff (see `docs/24digital-design-handoff.pdf`).
+Next.js 16 (App Router) + TypeScript + plain CSS. No UI or animation libraries — every effect is
+hand-written CSS driven by one small script, so the site stays fast on phones.
 
-## Run it locally
+Live address: **https://www.24digital.com** (set in `lib/content.ts → site.url`).
+
+## Run it
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run build && npm start
+npm run dev          # http://localhost:3000
+npm run build        # production build
+npm start
 ```
 
-Needs Node 20 or newer.
-
-## Deploy to Vercel
-
-The project is pre-configured for one-click deployment on **Vercel**:
-
-1. Push this folder to a GitHub, GitLab, or Bitbucket repository.
-2. In the [Vercel Dashboard](https://vercel.com/new), import the repository.
-3. Framework Preset: **Next.js** (auto-detected).
-4. (Optional) Set Environment Variables:
-   - `NEXT_PUBLIC_SITE_URL`: Your production URL (defaults to `https://24digital.in`).
-   - `CONTACT_WEBHOOK_URL`: Webhook URL (Slack, Discord, Zapier) to receive contact form leads.
-5. Click **Deploy**.
-
-`vercel.json` already includes:
-- Strict security headers (`HSTS`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`).
-- Immutable caching for brand assets and static files.
-- Clean URL handling.
-
-## SEO & Social Sharing (Included)
-
-- **Dynamic Open Graph & Twitter Cards**: Handled via `app/opengraph-image.tsx` and `app/twitter-image.tsx` at 1200×630, rendering the custom brand mark, headline, and pill highlights.
-- **Search Engine Metadata**: Configured in `app/layout.tsx` with canonical URLs, keywords, localized Open Graph tags (`en_IN`), and author/publisher tags.
-- **Search Engine Sitemap**: Auto-generated dynamically at `/sitemap.xml` via `app/sitemap.ts`.
-- **Robots Directives**: Configured at `/robots.txt` via `app/robots.ts`.
-- **JSON-LD Structured Data**: Schema.org `ProfessionalService` definition in `<head>` for rich Google search snippets.
-- **PWA Manifest**: Web app manifest at `/manifest.webmanifest` via `app/manifest.ts`.
+Needs Node 20.9 or newer. Deploys to Vercel as-is (import the folder or push it to GitHub).
 
 ## Where things are
 
 | What | Where |
 |---|---|
-| All copy, services, plans, FAQ | `lib/content.ts` |
-| Colours, type, spacing, all styles and motion | `app/globals.css` (tokens at the top) |
-| Fonts + SEO metadata + JSON-LD | `app/layout.tsx` |
-| Dynamic OG / Twitter preview card | `app/opengraph-image.tsx`, `app/twitter-image.tsx` |
-| Sitemap & Robots | `app/sitemap.ts`, `app/robots.ts` |
-| Web app manifest | `app/manifest.ts` |
-| Vercel deployment config | `vercel.json` |
-| Page sections, in order | `components/HomePage.tsx` |
-| Logo (React, hand-drawn SVG) | `components/brand/Logo.tsx` → `<Logo/>`, `<Mark/>`, `<Wordmark/>` |
-| Logo files (SVG/PNG) | `public/brand/` |
-| Favicon / app icon | `app/icon.svg` |
-| Contact form endpoint | `app/api/contact/route.ts` (logs + optional webhook) |
-| Scroll-effect fallback (Firefox) | `components/ScrollFallback.tsx` |
+| **All copy** — hero, projects, 11 services (+ their pages), hosting plans, FAQ, phone numbers, email | `lib/content.ts` |
+| Colours, type, buttons, header, menu, chooser, footer | `app/globals.css` (tokens at the top) |
+| Page sections | `app/sections.css` (in page order) |
+| Home page sections | `app/page.tsx` → `components/home/*` |
+| Service pages (`/services/app-development`, …) | `app/services/[slug]/page.tsx` → `components/service/ServiceDetail.tsx` |
+| Fonts, SEO, structured data | `app/layout.tsx` |
+| Images (real app screens) | `public/images/` |
+| Logo (React) / logo files | `components/brand/Logo.tsx` / `public/brand/` |
+| Contact form endpoint | `app/api/contact/route.ts` |
+| Services index, legal pages | `app/services/page.tsx`, `app/privacy`, `app/terms` |
+| Redirects, security headers | `next.config.ts` |
+| Sitemap / robots | `app/sitemap.ts`, `app/robots.ts` |
 
-## Pre-Launch Checklist
+## Phone numbers — equal on purpose
 
-1. Replace remaining placeholders in `lib/content.ts` (marked with `[SQUARE BRACKETS]`):
-   - Phone, email, city (`site.email`, `site.phone`, `site.city`)
-   - Hosting plan pricing (`plans[].price`)
-   - Client case studies & results (`work[]`)
-   - Campuses & cities covered in FAQ (`faqs[3].a`)
-   - Real social profile URLs in `site.social`
-2. Add real project images in `components/Work.tsx` if desired.
-3. Configure `CONTACT_WEBHOOK_URL` in Vercel to route inquiries directly to your team channel or CRM.
+Both numbers live in `phones` in `lib/content.ts`. Neither is the "main" line: every **Call** or
+**WhatsApp** button on the site opens one chooser (`components/contact/ContactProvider.tsx`) that shows
+both numbers side by side, styled exactly the same. The contact section, FAQ, mobile menu and footer
+show them as two identical cards or rows. To change the order, swap them in the array.
+
+## Effects
+
+All in `components/fx/Effects.tsx` (one script) + CSS:
+
+- **Hero** — headline words rise in, the coral underline draws itself, the blue stage widens as you
+  scroll and the three phones (Tooranto Pay, Tooranto rider, Goti) fan out and tilt with the mouse.
+- **Marquee** — two crossing tapes that drift with the scroll.
+- **Manifesto** — pinned; each word lights up as you scroll.
+- **Projects** — filter with a sliding highlight, cursor spotlight on cards, image zoom; on phones the
+  cards become a swipe carousel with dots.
+- **Services** — tabs with a sticky panel on desktop; an accordion on phones.
+- **Process** — five cards that stack and dim as the next one slides over (desktop).
+- **Footer** — the giant wordmark rises into place.
+- Headings split into words that rise on scroll; buttons drift towards the cursor; header hides on
+  scroll down, shows on scroll up, with a progress line.
+- **Phones** — a Call / WhatsApp bar at the bottom, a full-screen menu, 16px inputs (no zoom on iOS),
+  44px+ tap targets, safe-area padding for notched phones.
+- Everything turns off for people who set "reduce motion".
+
+## Contact form → email
+
+The form has a hidden spam trap and a rate limit. It works out of the box (enquiries are logged).
+To receive them by email, set these in Vercel → Project → Settings → Environment Variables, then
+redeploy (they're the same names the previous version used, so if you already set them, nothing to do):
+
+```
+RESEND_API_KEY    = re_xxx                          # from resend.com
+RESEND_FROM_EMAIL = 24digital <hello@24digital.com>  # a sender you've verified in Resend
+RESEND_TO_EMAIL   = support@24digital.store          # comma-separate for several
+```
+
+Optional: `CONTACT_WEBHOOK_URL` also posts each enquiry to Slack, Make, Zapier or a CRM.
+If sending fails, the form offers to send the same message on WhatsApp instead.
+
+## Kept from the previous version
+
+- **Service URLs** stay the same (`/services/app-development`, `/services/website-development`, …), plus
+  one new page, `/services/software-dashboards`. The 301 redirects for old URLs are in `next.config.ts`.
+- **Privacy and Terms** pages (`app/privacy`, `app/terms`) — drafts, have them checked by a lawyer.
+- **Cookie banner + analytics** (`components/layout/CookieConsent.tsx`, `Analytics.tsx`): Google Analytics
+  and Meta Pixel load only after a visitor accepts. Set `NEXT_PUBLIC_GA_ID` / `NEXT_PUBLIC_META_PIXEL_ID`.
+- **Share images** generated by `app/opengraph-image.tsx` and `app/services/[slug]/opengraph-image.tsx`.
+- Security headers (`next.config.ts`, `vercel.json`) and the web app manifest (`app/manifest.ts`).
+
+## Before you push
+
+- Read the service-page copy in `lib/content.ts` (`intro`, `includes`, `faqs` for each service) and
+  adjust anything that doesn't match how you work.
+- Email is `support@24digital.store`. If you've moved email to the .com domain, change `site.email`.
+- `docs/24digital-design-handoff.pdf` is the brand handoff (logo, colours, type).
+
+To continue this project with Claude, see `PROMPT.md`.

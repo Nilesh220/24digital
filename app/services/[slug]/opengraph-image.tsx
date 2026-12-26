@@ -77,7 +77,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
               borderRadius: 999,
             }}
           >
-            {service.pillar} · MUMBAI
+            {service.group} · MUMBAI
           </div>
         </div>
 
@@ -118,7 +118,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           }}
         >
           <div style={{ fontSize: 22, fontWeight: 700, color: '#FFFFFF' }}>
-            24digital.store/services/{service.slug}
+            24digital.com/services/{service.slug}
           </div>
           <div style={{ fontSize: 18, color: '#DCDEFF' }}>
             We build it, host it, and get people talking.

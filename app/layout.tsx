@@ -1,177 +1,130 @@
 import type { Metadata, Viewport } from 'next';
+import type { ReactNode } from 'react';
 import { Bricolage_Grotesque, Inter_Tight } from 'next/font/google';
+import ContactProvider from '@/components/contact/ContactProvider';
+import Effects from '@/components/fx/Effects';
+import Header from '@/components/layout/Header';
+import Footer from '@/components/layout/Footer';
+import QuickContact from '@/components/layout/QuickContact';
+import CookieConsent from '@/components/layout/CookieConsent';
+import Analytics from '@/components/layout/Analytics';
+import { phones, services, site } from '@/lib/content';
 import './globals.css';
-import { site, services } from '../lib/content';
-import CookieConsent from '../components/CookieConsent';
-import Analytics from '../components/Analytics';
+import './sections.css';
 
-const bricolage = Bricolage_Grotesque({
-  subsets: ['latin'],
-  variable: '--font-bricolage',
-  display: 'swap',
-});
-
-const interTight = Inter_Tight({
-  subsets: ['latin'],
-  variable: '--font-inter-tight',
-  display: 'swap',
-});
-
-const siteUrl = site.url;
+const bricolage = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage', display: 'swap' });
+const interTight = Inter_Tight({ subsets: ['latin'], variable: '--font-inter-tight', display: 'swap' });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(site.url),
   title: {
-    default: '24digital — We build it, host it, and get people talking',
-    template: '%s | 24digital',
+    default: `${site.name} — ${site.tagline}`,
+    template: `%s · ${site.name}`,
   },
-  description:
-    'Full-stack digital agency based in Mumbai, India. We build websites & mobile apps, manage cloud hosting, deploy bulk SMS & email, and run on-ground campus activations and performance marketing.',
+  description: site.description,
   keywords: [
     '24digital',
     'digital agency Mumbai',
+    'app development Mumbai',
+    'Flutter app development India',
     'web development Mumbai',
-    'mobile app development India',
+    'admin panel development',
     'cloud hosting Mumbai',
-    'VPS servers',
     'bulk SMS Mumbai',
     'email marketing India',
-    'college activations Mumbai',
-    'corporate popups',
     'performance marketing agency',
     'Meta ads agency',
     'Google ads Mumbai',
+    'college activations Mumbai',
     'branding agency India',
   ],
-  authors: [{ name: '24digital', url: siteUrl }],
-  creator: '24digital',
-  publisher: '24digital',
-  alternates: {
-    canonical: '/',
-  },
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
+  alternates: { canonical: '/' },
   openGraph: {
-    title: '24digital — We build it, host it, and get people talking',
-    description:
-      'Websites, apps, hosting, bulk SMS, email, activations, and performance marketing — built, run and grown by one team in Mumbai.',
-    url: siteUrl,
-    siteName: '24digital',
-    locale: 'en_IN',
+    title: `${site.name} — ${site.tagline}`,
+    description: site.description,
+    url: site.url,
+    siteName: site.name,
     type: 'website',
-    images: [
-      {
-        url: '/brand/24digital-og.png',
-        width: 1200,
-        height: 630,
-        alt: '24digital — Build · Host · Reach · Activate',
-      },
-    ],
+    locale: 'en_IN',
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: '24digital — We build it, host it, and get people talking',
-    description:
-      'Websites, apps, hosting, bulk SMS & email, plus campus tours and creator campaigns. One team for the whole launch.',
-    creator: '@24digital',
-    images: ['/brand/24digital-og.png'],
-  },
+  twitter: { card: 'summary_large_image', title: `${site.name} — ${site.tagline}`, description: site.description },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
+    googleBot: { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large', 'max-snippet': -1 },
   },
   icons: {
     icon: [
       { url: '/icon.svg', type: 'image/svg+xml' },
       { url: '/brand/24digital-app-icon-1024.png', sizes: '1024x1024', type: 'image/png' },
     ],
-    apple: [
-      { url: '/brand/24digital-app-icon-1024.png', sizes: '180x180', type: 'image/png' },
-    ],
+    apple: [{ url: '/brand/24digital-app-icon-1024.png', sizes: '180x180', type: 'image/png' }],
   },
   manifest: '/manifest.webmanifest',
 };
 
-// Viewport: allows user zoom (no user-scalable=no)
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F4F1EA' },
-    { media: '(prefers-color-scheme: dark)', color: '#121212' },
-  ],
+  themeColor: '#F4F1EA',
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
 };
 
+// Both numbers are listed the same way — neither is the "main" one.
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   name: site.name,
   legalName: site.legalName,
-  alternateName: '24 Digital Agency Mumbai',
-  url: siteUrl,
-  logo: `${siteUrl}/brand/24digital-logo-primary.png`,
-  image: `${siteUrl}/brand/24digital-og.png`,
+  url: site.url,
   email: site.email,
-  telephone: site.primaryPhone,
+  logo: `${site.url}/brand/24digital-logo-primary.png`,
+  image: `${site.url}/brand/24digital-og.png`,
+  description: site.description,
   priceRange: '₹₹',
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Mumbai',
-    addressRegion: 'Maharashtra',
-    addressCountry: 'IN',
-  },
-  areaServed: {
-    '@type': 'Country',
-    name: 'India',
-  },
-  contactPoint: [
-    {
-      '@type': 'ContactPoint',
-      telephone: site.primaryPhone,
-      contactType: 'customer support',
-      areaServed: 'IN',
-      availableLanguage: ['English', 'Hindi'],
-    },
-    {
-      '@type': 'ContactPoint',
-      telephone: site.secondaryPhone,
-      contactType: 'sales',
-      areaServed: 'IN',
-      availableLanguage: ['English', 'Hindi'],
-    },
-  ],
+  address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: 'Maharashtra', addressCountry: 'IN' },
+  areaServed: { '@type': 'Country', name: 'India' },
+  telephone: phones.map((p) => p.tel),
+  contactPoint: phones.map((p) => ({
+    '@type': 'ContactPoint',
+    telephone: p.tel,
+    contactType: 'customer service',
+    areaServed: 'IN',
+    availableLanguage: ['English', 'Hindi'],
+  })),
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: '24digital Full-Stack Services',
+    name: '24digital services',
     itemListElement: services.map((s) => ({
       '@type': 'Offer',
-      itemOffered: {
-        '@type': 'Service',
-        name: s.name,
-        description: s.desc,
-        url: `${siteUrl}/services/${s.slug}`,
-      },
+      itemOffered: { '@type': 'Service', name: s.name, description: s.desc, url: `${site.url}/services/${s.slug}` },
     })),
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${interTight.variable}`}>
+    <html lang="en" className={`${bricolage.variable} ${interTight.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        {/* Lets the CSS hide scroll-reveal elements before first paint (only when JS runs). */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body>
-        {children}
-        <CookieConsent />
+        <ContactProvider>
+          <a className="skip" href="#main">Skip to content</a>
+          <div className="page">
+            <Header />
+            <main id="main">{children}</main>
+            <Footer />
+          </div>
+          <QuickContact />
+          <CookieConsent />
+          <Effects />
+        </ContactProvider>
         <Analytics />
       </body>
     </html>

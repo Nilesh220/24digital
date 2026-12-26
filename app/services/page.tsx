@@ -1,95 +1,69 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Header from '../../components/Header';
-import Footer from '../../components/Footer';
-import Contact from '../../components/Contact';
-import FloatingWhatsApp from '../../components/FloatingWhatsApp';
-import { services } from '../../lib/content';
-import { Arrow } from '../../components/ui/Icons';
+import { Arrow } from '@/components/ui/Icons';
+import Split from '@/components/ui/Split';
+import Contact from '@/components/home/Contact';
+import { serviceGroups, services } from '@/lib/content';
+import { vars } from '@/lib/css';
 
 export const metadata: Metadata = {
-  title: 'All Digital Agency Services in Mumbai | 24digital',
+  title: 'All services',
   description:
-    'Explore all 10 digital services by 24digital: websites, mobile apps, managed cloud hosting, bulk SMS, email marketing, brand identity, college & corporate activations, and performance marketing in Mumbai.',
-  alternates: {
-    canonical: '/services',
-  },
-  openGraph: {
-    title: 'All Digital Agency Services in Mumbai | 24digital',
-    description:
-      'Websites, apps, hosting, bulk SMS, branding, and activations — built, run, and grown by one full-stack team in Mumbai.',
-    url: 'https://24digital.store/services',
-  },
+    'Eleven services from one team in Mumbai: Android and iOS apps, websites, software and dashboards, hosting and domains, bulk SMS and email, performance marketing, social, branding, college and corporate activations, and creator campaigns.',
+  alternates: { canonical: '/services' },
 };
 
 export default function ServicesIndexPage() {
   return (
-    <div className="page">
-      <Header />
-      <main>
-        {/* Index Hero */}
-        <section className="service-hero">
-          <div className="wrap">
-            <p className="eyebrow">Full-Stack Capabilities</p>
-            <h1 className="service-hero__title" style={{ maxWidth: 840 }}>
-              Ten services. One team that runs all of them.
-            </h1>
-            <p className="service-hero__lede">
-              Pick one service or hand us the whole launch. Either way, the people who plan it are the people who build it, host it, and run it across Mumbai and India.
-            </p>
-          </div>
-        </section>
+    <>
+      <section className="sv-hero">
+        <div className="hero__bg" aria-hidden="true">
+          <span className="hero__blob hero__blob--a" />
+          <span className="hero__lines" />
+        </div>
+        <div className="wrap">
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link> <span>/</span> <span aria-current="page">Services</span>
+          </nav>
+          <p className="eyebrow" style={{ marginTop: 32 }}>What we do</p>
+          <h1 className="sv-hero__title">Eleven services. One team behind all of them.</h1>
+          <p className="sv-hero__lede">
+            Pick one service or hand us the whole launch — from the app’s first screen to the ads and campus events that bring people to it.
+          </p>
+        </div>
+      </section>
 
-        {/* Services Directory */}
-        <section className="wrap section">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 24 }}>
-            {services.map((s) => (
-              <div
-                key={s.slug}
-                className="service-feature-card"
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  borderRadius: 24,
-                  padding: '32px 28px',
-                }}
-              >
-                <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-                    <span style={{ font: '800 18px/1 var(--font-display)', color: 'var(--blue)' }}>{s.num}</span>
-                    <span className="svc-panel__pillar" style={{ fontSize: 11, padding: '3px 10px' }}>{s.pillar}</span>
-                  </div>
-                  <h2 style={{ font: '700 24px/1.2 var(--font-display)', letterSpacing: '-0.03em', marginBottom: 12 }}>
-                    {s.name}
-                  </h2>
-                  <p style={{ fontSize: 15, lineHeight: 1.55, color: 'var(--muted)', marginBottom: 20 }}>
-                    {s.desc}
-                  </p>
-                  <div className="chips" style={{ marginBottom: 24 }}>
-                    {s.items.slice(0, 4).map((item) => (
-                      <span key={item} className="chip" style={{ fontSize: 12, padding: '5px 10px' }}>
-                        {item}
+      <section className="sec sv-inc" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          {serviceGroups.map((g) => (
+            <div key={g} className="svx">
+              <Split text={g} className="h2 h2--sm" />
+              <div className="inc">
+                {services
+                  .filter((s) => s.group === g)
+                  .map((s, k) => (
+                    <Link
+                      key={s.id}
+                      href={`/services/${s.slug}`}
+                      className="inc__item svx__card spot"
+                      data-reveal
+                      style={vars({ '--d': `${(k % 3) * 90}ms` })}
+                    >
+                      <span className="inc__num">{String(services.indexOf(s) + 1).padStart(2, '0')}</span>
+                      <h3>{s.name}</h3>
+                      <p>{s.desc}</p>
+                      <span className="svx__go">
+                        Learn more <Arrow size={15} />
                       </span>
-                    ))}
-                  </div>
-                </div>
-                <Link
-                  href={`/services/${s.slug}`}
-                  className="btn btn--ink btn--block"
-                  style={{ minHeight: 48, fontSize: 14 }}
-                >
-                  Explore {s.short} <Arrow />
-                </Link>
+                    </Link>
+                  ))}
               </div>
-            ))}
-          </div>
-        </section>
+            </div>
+          ))}
+        </div>
+      </section>
 
-        <Contact />
-      </main>
-      <Footer />
-      <FloatingWhatsApp />
-    </div>
+      <Contact />
+    </>
   );
 }

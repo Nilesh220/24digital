@@ -1,12 +1,8 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import Header from '../../components/Header';
-import Footer from '../../components/Footer';
-import FloatingWhatsApp from '../../components/FloatingWhatsApp';
-import { site } from '../../lib/content';
+import { phones, site } from '@/lib/content';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | 24digital',
+  title: 'Privacy Policy',
   description: 'Privacy Policy for 24digital. Information on how we collect, use, and protect your personal data in compliance with Indian regulations.',
   alternates: {
     canonical: '/privacy',
@@ -15,9 +11,8 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="page">
-      <Header />
-      <main className="wrap legal-page">
+    <section className="legal">
+      <div className="wrap legal-page">
         <p className="eyebrow">Legal &amp; Compliance</p>
         <h1>Privacy Policy</h1>
         <p style={{ color: 'var(--muted)', fontSize: 14 }}>Last updated: November 2026</p>
@@ -28,7 +23,7 @@ export default function PrivacyPolicyPage() {
 
         <h2>1. Overview</h2>
         <p>
-          24digital ("we", "our", or "us"), based in Mumbai, Maharashtra, India, respects your privacy and is committed to protecting the personal data of visitors to our website (<strong>https://24digital.store</strong>), clients, and partners. This policy outlines how we collect, store, and process personal data in accordance with the <strong>Digital Personal Data Protection Act, 2023 (DPDP Act)</strong> and the <strong>Information Technology Act, 2000</strong>.
+          24digital ("we", "our", or "us"), based in Mumbai, Maharashtra, India, respects your privacy and is committed to protecting the personal data of visitors to our website (<strong>https://www.24digital.com</strong>), clients, and partners. This policy outlines how we collect, store, and process personal data in accordance with the <strong>Digital Personal Data Protection Act, 2023 (DPDP Act)</strong> and the <strong>Information Technology Act, 2000</strong>.
         </p>
 
         <h2>2. Data We Collect</h2>
@@ -73,11 +68,9 @@ export default function PrivacyPolicyPage() {
         <p>
           <strong>Email:</strong> <a href={`mailto:${site.email}`}>{site.email}</a><br />
           <strong>Address:</strong> 24digital, Mumbai, Maharashtra, India<br />
-          <strong>Phone:</strong> {site.primaryPhone}
+          <strong>Phone / WhatsApp:</strong> {phones.map((p) => p.display).join(' or ')}
         </p>
-      </main>
-      <Footer />
-      <FloatingWhatsApp />
-    </div>
+      </div>
+    </section>
   );
 }

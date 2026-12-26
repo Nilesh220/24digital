@@ -1,38 +1,35 @@
-# Prompt to continue this project
+# Prompt — continue the 24digital website
 
-Copy everything in the box below into a new chat. Attach `24digital-design-handoff.pdf` and `24digital-next.zip` (this project), then fill in the last part.
+Paste this into a new chat with the project zip attached.
 
-```text
-I'm continuing work on the 24digital website. I've attached two files:
-- 24digital-design-handoff.pdf: the approved design, logo, colours, type and motion spec
-- 24digital-next.zip: the Next.js code built from that design
+---
 
-About the business
-24digital is a full-stack digital agency in India. Services: websites & e-commerce, app development,
-hosting / domains / VPS / business email, bulk SMS & email marketing, brand strategy & identity,
-social & content, college activations (youth marketing), corporate activations, creators & influence.
-Positioning: "We build it, host it, and get people talking." One team for the whole launch.
+You're working on the website for **24digital**, a digital agency in Mumbai. The attached project is
+Next.js 16 (App Router) + TypeScript + plain CSS, with no UI or animation libraries. Read `README.md`
+first, then `lib/content.ts` (all copy and data) and `app/globals.css` (tokens).
 
-How the code is organised
-- Next.js App Router + TypeScript. Plain CSS in app/globals.css with design tokens as CSS variables.
-- Fonts: Bricolage Grotesque (display) and Inter Tight (body), loaded with next/font in app/layout.tsx.
-- All copy and data live in lib/content.ts. Text in [SQUARE BRACKETS] is a placeholder.
-- One component per section in components/. Services, Faq and Contact are client components.
-- The logo is a hand-drawn SVG React component in components/brand/Logo.tsx (Logo, Mark, Wordmark).
-  Do not redraw or retype it. SVG/PNG files are in public/brand/. The favicon is app/icon.svg.
-- Scroll effects are pure CSS scroll-driven animations (animation-timeline: view() / scroll()).
-  components/ScrollFallback.tsx adds an IntersectionObserver reveal for browsers without support.
-- The contact form posts JSON to app/api/contact/route.ts, which only logs it so far.
+**The business.** One team that builds Android/iOS apps (Flutter), websites, admin panels and internal
+tools; runs hosting, domains and business email; sends bulk SMS and email; runs Meta/Google ads and
+social; and does brand identity, college activations, corporate activations and creator campaigns.
 
-Design rules to keep
-- Colours: ink #121212, paper #F4F1EA, blue #2733FF, coral #FF6A3D. Coral is never used for text on paper.
-- Clean, editorial, premium. No gradient washes, glows, emoji or generic AI-looking cards.
-- Keep it accessible: real <button>/<a>, labelled inputs, 4.5:1 text contrast, and keep the
-  prefers-reduced-motion rules.
-- Match the existing patterns before adding new ones.
+**Contact.** support@24digital.store · +91 82358 49776 · +91 86992 60386 · Mumbai, India.
+Site: https://www.24digital.com. Hosting prices are never published — "DM for pricing".
 
-What I want in this session:
-[Describe the task. Examples: replace the placeholders with these details: …; connect the contact form
-to email using Resend; add a page for each service at /services/[slug]; add real project images;
-deploy to Vercel.]
-```
+**Rules that must hold:**
+1. **Both phone numbers are equal.** Never label one as "main", "marketing", "apps" or similar, and never
+   show only one in a prominent place. Call/WhatsApp buttons open the shared chooser
+   (`useContact().open({ mode, message })` or `<ContactButton>`), which lists both the same way.
+2. **Real projects only:** Tooranto (ride-hailing: rider app, captain app, admin portal, Tooranto Pay,
+   Tooranto Trip, tooranto.com; launching from Patna), Tooranto Pay (wallet, in development),
+   Goti (game app: Ludo, Points Race, Saanp Seedhi, Carrom; in development — never mention cash
+   tables or real-money play), Mail Studio (internal tool for VigorLaunchpad's BD team, in use) and the
+   24digital brand + site. WeDecodes and Green Store are **not** 24digital projects.
+3. **No invented numbers** — no fake stats, client counts, uptime or testimonials.
+4. Use real app screens in `public/images/` for any app imagery; no AI-looking illustrations.
+5. Use a generic chat icon for WhatsApp buttons, not the WhatsApp logo.
+6. Brand: ink #121212, paper #F4F1EA, blue #2733FF, coral #FF6A3D; Bricolage Grotesque (display) +
+   Inter Tight (body). The logo is hand-drawn SVG in `components/brand/Logo.tsx` — don't redraw it.
+7. Keep it mobile-first: check 390px and 1440px, no horizontal scroll, tap targets ≥ 44px, respect
+   reduced motion. New effects go through `components/fx/Effects.tsx` (data attributes + CSS vars).
+
+**What I want next:** [describe the change]

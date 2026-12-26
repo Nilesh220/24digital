@@ -151,7 +151,7 @@ export default async function Image() {
               letterSpacing: '-0.02em',
             }}
           >
-            24digital.store
+            24digital.com
           </div>
           <div
             style={{

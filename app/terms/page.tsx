@@ -1,12 +1,8 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import Header from '../../components/Header';
-import Footer from '../../components/Footer';
-import FloatingWhatsApp from '../../components/FloatingWhatsApp';
-import { site } from '../../lib/content';
+import { phones, site } from '@/lib/content';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | 24digital',
+  title: 'Terms of Service',
   description: 'Terms of service and commercial conditions for digital agency engagements with 24digital.',
   alternates: {
     canonical: '/terms',
@@ -15,9 +11,8 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="page">
-      <Header />
-      <main className="wrap legal-page">
+    <section className="legal">
+      <div className="wrap legal-page">
         <p className="eyebrow">Terms &amp; Conditions</p>
         <h1>Terms of Service</h1>
         <p style={{ color: 'var(--muted)', fontSize: 14 }}>Last updated: November 2026</p>
@@ -65,11 +60,9 @@ export default function TermsPage() {
         <p>
           For contract inquiries or commercial clarifications:<br />
           <strong>Email:</strong> <a href={`mailto:${site.email}`}>{site.email}</a><br />
-          <strong>Phone:</strong> {site.primaryPhone}
+          <strong>Phone / WhatsApp:</strong> {phones.map((p) => p.display).join(' or ')}
         </p>
-      </main>
-      <Footer />
-      <FloatingWhatsApp />
-    </div>
+      </div>
+    </section>
   );
 }

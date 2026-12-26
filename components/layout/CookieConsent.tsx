@@ -38,14 +38,14 @@ export default function CookieConsent() {
       <div className="cookie-banner__actions">
         <button
           type="button"
-          className="btn btn--paper btn--sm"
+          className="btn btn-paper btn-sm"
           onClick={() => handleConsent('granted')}
         >
           Accept
         </button>
         <button
           type="button"
-          className="btn btn--line-light btn--sm"
+          className="btn btn-line-dark btn-sm"
           onClick={() => handleConsent('denied')}
         >
           Decline
