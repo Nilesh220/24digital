@@ -109,8 +109,8 @@ export default function Header() {
           </Link>
         </nav>
         <div className="mmenu__foot">
-          <p className="mmenu__note">Two numbers, same team — call or WhatsApp either.</p>
-          <PhoneCards tone="dark" />
+          <p className="mmenu__note">Call or WhatsApp either number — same team.</p>
+          <PhoneCards tone="dark" compact />
           <a className="mmenu__mail" href={`mailto:${site.email}`}>{site.email}</a>
         </div>
       </div>

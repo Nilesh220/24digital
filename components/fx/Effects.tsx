@@ -68,8 +68,11 @@ export default function Effects() {
         if (r.bottom < -vh || r.top > vh * 2) continue;
         const mode = el.dataset.scroll;
         let p: number;
-        if (mode === 'pin') {
-          p = clamp(-r.top / Math.max(1, r.height - vh));
+        if (mode === 'pin' && r.height - vh > vh * 0.25) {
+          p = clamp(-r.top / (r.height - vh));
+        } else if (mode === 'pin') {
+          // Not tall enough to pin (phones): light up as it scrolls into view instead.
+          p = clamp((vh * 0.85 - r.top) / (vh * 0.55));
         } else if (mode === 'through') {
           p = clamp((vh - r.top) / (vh + r.height));
         } else {

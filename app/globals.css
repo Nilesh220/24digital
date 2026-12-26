@@ -189,6 +189,14 @@ input, textarea, select { font: inherit; }
 .phones--blue .phone-card__act { border-color: rgba(255, 255, 255, 0.3); }
 .phones--blue .phone-card__act:hover { background: #fff; color: var(--blue); }
 
+/* compact version (phone menu): one row per number, round buttons */
+.phones--compact { grid-template-columns: 1fr; gap: 8px; }
+.phones--compact .phone-card { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 16px; border-radius: 16px; }
+.phones--compact .phone-card__label { display: none; }
+.phones--compact .phone-card__num { font-size: 19px; }
+.phones--compact .phone-card__act { flex: none; width: 44px; height: 44px; padding: 0; }
+.phones--compact .phone-card__txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
 /* ---------------- motion system ---------------- */
 
 /* Reveal on scroll — only hidden when JS is running (html.js is set before paint). */
@@ -234,7 +242,7 @@ input, textarea, select { font: inherit; }
   box-shadow: 0 1px 0 var(--line);
 }
 .hdr.is-hidden { transform: translateY(-100%); }
-.hdr.is-menu { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--paper); }
+.hdr.is-menu { background: var(--ink); box-shadow: 0 1px 0 var(--line-dark); -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--paper); }
 .hdr.is-menu .hdr__logo [stroke='#121212'] { stroke: var(--paper); }
 .hdr.is-menu .hdr__logo [fill='#121212'] { fill: var(--paper); }
 .hdr__bar { height: 100%; display: flex; align-items: center; gap: 20px; max-width: 1440px; }
@@ -274,8 +282,8 @@ input, textarea, select { font: inherit; }
 
 .mmenu {
   position: fixed; inset: 0; z-index: 55; background: var(--ink); color: var(--paper);
-  display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
-  padding: calc(var(--hdr) + 28px) var(--gutter) calc(28px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+  padding: calc(var(--hdr) + 12px) var(--gutter) calc(20px + env(safe-area-inset-bottom));
   overflow-y: auto; overscroll-behavior: contain;
   clip-path: circle(0% at calc(100% - 44px) 36px); visibility: hidden;
   transition: clip-path 0.7s var(--ease-io), visibility 0s 0.7s;
@@ -283,17 +291,17 @@ input, textarea, select { font: inherit; }
 .mmenu.is-open { clip-path: circle(150% at calc(100% - 44px) 36px); visibility: visible; transition: clip-path 0.8s var(--ease-io), visibility 0s; }
 .mmenu__nav { display: grid; }
 .mmenu__link {
-  display: flex; align-items: baseline; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line-dark);
-  font-family: var(--font-display); font-weight: 700; font-size: clamp(32px, 9vw, 54px); letter-spacing: -0.04em; line-height: 1.05;
+  display: flex; align-items: baseline; gap: 14px; padding: clamp(6px, 1.3vh, 12px) 0; border-bottom: 1px solid var(--line-dark);
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, min(9vw, 5.4vh), 54px); letter-spacing: -0.04em; line-height: 1.05;
   opacity: 0; transform: translateY(24px);
   transition: opacity 0.5s var(--ease), transform 0.6s var(--ease), color 0.2s;
 }
 .mmenu__link small { font-family: var(--font-body); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: var(--coral); }
 .mmenu__link--cta { color: var(--coral-soft); }
 .mmenu.is-open .mmenu__link { opacity: 1; transform: none; transition-delay: calc(0.18s + var(--i) * 0.05s); }
-.mmenu__foot { display: grid; gap: 14px; opacity: 0; transition: opacity 0.6s 0.4s; }
+.mmenu__foot { display: grid; gap: 10px; opacity: 0; transition: opacity 0.6s 0.4s; }
 .mmenu.is-open .mmenu__foot { opacity: 1; }
-.mmenu__note { color: var(--muted-dark); font-size: 15px; }
+.mmenu__note { color: var(--muted-dark); font-size: 14px; }
 .mmenu__mail { font-weight: 600; color: var(--paper); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(244, 241, 234, 0.35); }
 
 /* ---------------- contact chooser (sheet) ---------------- */
