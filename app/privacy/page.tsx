@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage() {
 
         <h2>1. Overview</h2>
         <p>
-          24digital ("we", "our", or "us"), based in Mumbai, Maharashtra, India, respects your privacy and is committed to protecting the personal data of visitors to our website (<strong>https://www.24digital.com</strong>), clients, and partners. This policy outlines how we collect, store, and process personal data in accordance with the <strong>Digital Personal Data Protection Act, 2023 (DPDP Act)</strong> and the <strong>Information Technology Act, 2000</strong>.
+          24digital ("we", "our", or "us"), based in Mumbai, Maharashtra, India, respects your privacy and is committed to protecting the personal data of visitors to our website (<strong>https://www.24digital.store</strong>), clients, and partners. This policy outlines how we collect, store, and process personal data in accordance with the <strong>Digital Personal Data Protection Act, 2023 (DPDP Act)</strong> and the <strong>Information Technology Act, 2000</strong>.
         </p>
 
         <h2>2. Data We Collect</h2>

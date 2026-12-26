@@ -5,7 +5,7 @@ import { NextResponse } from 'next/server';
  *
  * Environment variables (Vercel → Project → Settings → Environment Variables):
  *   RESEND_API_KEY      API key from resend.com — without it, enquiries are only logged
- *   RESEND_FROM_EMAIL   a sender verified in Resend, e.g. "24digital <hello@24digital.com>"
+ *   RESEND_FROM_EMAIL   a sender verified in Resend, e.g. "24digital <hello@24digital.store>"
  *   RESEND_TO_EMAIL     where enquiries go (comma-separate for several), default support@24digital.store
  *   CONTACT_WEBHOOK_URL optional: also POST each enquiry to Slack, Make, Zapier or a CRM
  */

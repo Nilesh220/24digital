@@ -1,7 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { services } from '../../../lib/content';
 
-export const runtime = 'edge';
 
 export const size = {
   width: 1200,
@@ -118,7 +117,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           }}
         >
           <div style={{ fontSize: 22, fontWeight: 700, color: '#FFFFFF' }}>
-            24digital.com/services/{service.slug}
+            24digital.store/services/{service.slug}
           </div>
           <div style={{ fontSize: 18, color: '#DCDEFF' }}>
             We build it, host it, and get people talking.

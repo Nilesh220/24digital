@@ -12,7 +12,7 @@
 export const site = {
   name: '24digital',
   legalName: '24digital Agency',
-  url: 'https://www.24digital.com',
+  url: 'https://www.24digital.store',
   email: 'support@24digital.store',
   city: 'Mumbai',
   country: 'India',

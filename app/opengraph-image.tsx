@@ -1,6 +1,5 @@
 import { ImageResponse } from 'next/og';
 
-export const runtime = 'edge';
 
 export const alt = '24digital — We build it, host it, and get people talking';
 export const size = {
@@ -151,7 +150,7 @@ export default async function Image() {
               letterSpacing: '-0.02em',
             }}
           >
-            24digital.com
+            24digital.store
           </div>
           <div
             style={{

@@ -13,7 +13,7 @@ tools; runs hosting, domains and business email; sends bulk SMS and email; runs 
 social; and does brand identity, college activations, corporate activations and creator campaigns.
 
 **Contact.** support@24digital.store · +91 82358 49776 · +91 86992 60386 · Mumbai, India.
-Site: https://www.24digital.com. Hosting prices are never published — "DM for pricing".
+Site: https://www.24digital.store. Hosting prices are never published — "DM for pricing".
 
 **Rules that must hold:**
 1. **Both phone numbers are equal.** Never label one as "main", "marketing", "apps" or similar, and never

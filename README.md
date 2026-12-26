@@ -3,7 +3,7 @@
 Next.js 16 (App Router) + TypeScript + plain CSS. No UI or animation libraries — every effect is
 hand-written CSS driven by one small script, so the site stays fast on phones.
 
-Live address: **https://www.24digital.com** (set in `lib/content.ts → site.url`).
+Live address: **https://www.24digital.store** (set in `lib/content.ts → site.url`).
 
 ## Run it
 
@@ -67,7 +67,7 @@ redeploy (they're the same names the previous version used, so if you already se
 
 ```
 RESEND_API_KEY    = re_xxx                          # from resend.com
-RESEND_FROM_EMAIL = 24digital <hello@24digital.com>  # a sender you've verified in Resend
+RESEND_FROM_EMAIL = 24digital <hello@24digital.store>  # a sender you've verified in Resend
 RESEND_TO_EMAIL   = support@24digital.store          # comma-separate for several
 ```
 
@@ -88,7 +88,7 @@ If sending fails, the form offers to send the same message on WhatsApp instead.
 
 - Read the service-page copy in `lib/content.ts` (`intro`, `includes`, `faqs` for each service) and
   adjust anything that doesn't match how you work.
-- Email is `support@24digital.store`. If you've moved email to the .com domain, change `site.email`.
+- The site address (`site.url`) is https://www.24digital.store and the email is `support@24digital.store` — both in `lib/content.ts`.
 - `docs/24digital-design-handoff.pdf` is the brand handoff (logo, colours, type).
 
 To continue this project with Claude, see `PROMPT.md`.
